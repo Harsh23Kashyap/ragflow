@@ -24,6 +24,8 @@ concurrency:
 
 jobs:
   prepare:
+    # Only the canonical repository may publish releases and images.
+    if: github.repository == 'infiniflow/ragflow'
     runs-on: ubuntu-24.04
     outputs:
       release_tag: ${{ steps.release.outputs.release_tag }}
